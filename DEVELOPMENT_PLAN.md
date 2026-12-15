@@ -10,6 +10,8 @@ No phase is accepted solely because files or UI screens exist. Each phase requir
 
 Source/deployment update (15 December 2026): source is published to `uddraut/umeshraut.com` (`main`) and deployed on the user's dedicated EC2 at `https://umeshraut.com`, with Nginx site authentication, TLS, single-worker systemd and separate SQLite state. Fresh Windows Python 3.11.9 and EC2 Python 3.14.4 environments passed 19 backend tests and `pip check`; frontend typecheck/build passed on both. DNS, external HTTPS/owner login, blocked public bootstrap and certificate renewal dry run passed. The existing UMEX server was excluded. This completes the requested private research installation, not Phase 10 production acceptance: recovery/load/security work, PostgreSQL and durable workers remain pending. No new paid infrastructure or live activation was performed.
 
+Access follow-up: apex/www TLS and canonical redirects are verified, including a successful two-name renewal dry run. Desktop and mobile-emulation Chrome checks passed; the user's real-phone access is still awaiting confirmation because a secure-connection error was reported during DNS propagation.
+
 | Phase | Deliverables | Acceptance gate |
 | --- | --- | --- |
 | 0 — Audit | Inventory, gaps, architecture, DB/security design, roadmap, missing inputs, local review | Evidence-backed empty-workspace report; all nine requested review topics; localhost responds; architecture reviewed before implementation |

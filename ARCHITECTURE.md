@@ -14,6 +14,8 @@ The user authorized a new build. Release 0.1 implements a bounded local research
 
 ## Decisions
 
+- Domain access follow-up: the certificate covers both `umeshraut.com` and `www.umeshraut.com`; Nginx redirects www HTTPS and both HTTP hostnames to the canonical apex. Authentication cookies and broker callback origin stay on the apex. DNS-cache workarounds are confined to a separate local browser profile and do not disable certificate validation.
+
 - Source transfer (15 December 2026): publish the local research source to `uddraut/umeshraut.com` on `main`. Existing-server checkout instructions retain SQLite, one loopback API worker and SSH-tunnel access. Git does not transport user state or credential keys. This introduces no production deployment or runtime architecture change.
 - Dedicated EC2 deployment (15 December 2026): a separate `umeshraut.service` uses `/var/lib/umeshraut` for persistent state and `/home/ubuntu/umeshraut` for code. Nginx terminates HTTPS, gates the research site with Basic Auth, overwrites forwarded client headers, and blocks public owner bootstrap. Owner setup ran through the loopback API inside SSH. Ubuntu-packaged Certbot uses webroot renewal with a tested Nginx reload hook. Installation, API access and renewal dry run passed; this retains SQLite and one worker and does not satisfy production isolation or recovery gates. The existing UMEX server was excluded.
 

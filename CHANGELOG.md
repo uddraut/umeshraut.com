@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-15 - Mobile access and www HTTPS follow-up
+
+- Expanded the dedicated server certificate to apex and www; added canonical HTTPS redirect and updated the install guide. Both names resolve to the new IP on Google public DNS.
+- Verified external www redirect, apex TLS 1.2, two-name renewal dry run and Chrome 390px mobile-emulation login/render/logout without overflow or runtime errors. The browser test helper was corrected to open mobile navigation before logout; no app change was needed.
+- Local network DNS still cached the former server. Real-phone access remains unconfirmed pending the exact error screenshot; SSL validation was never disabled. No schema or application-code changes.
+
 ## 2026-12-15 - Dedicated EC2 research deployment
 
 - Published source to GitHub and installed it on the user's separate Ubuntu 26.04.1/t3.small EC2. Preserved the existing UMEX server.

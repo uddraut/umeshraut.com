@@ -6,7 +6,7 @@ This deploys the current research application behind HTTPS and an additional sit
 
 ## 1. DNS, security group and SSH
 
-Set the **A record for `umeshraut.com` to `13.232.164.76`** in its existing DNS provider. Any AAAA record must also reach this instance; remove a stale AAAA record. This guide does not configure `www`. Avoid changing records for the existing UMEX service.
+Set the **A record for `umeshraut.com` to `13.232.164.76`** and **CNAME `www` to `umeshraut.com`** in its existing DNS provider. Any AAAA record must also reach this instance; remove a stale AAAA record. Both hostnames are covered by TLS; `www` redirects to the apex. Avoid changing records for the existing UMEX service.
 
 In this instance's security group allow TCP **22 from your own public IP**, and **80/443 from the internet**. Keep port 8000 closed. These are the [AWS web-server/SSH rule recommendations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html). A stop/start can change an automatically assigned EC2 public address; recheck DNS after such a change. No new paid resources are provisioned here.
 
@@ -191,7 +191,7 @@ sudo install -d -m 0755 /var/www/umeshraut-acme
 sudo tee /etc/nginx/sites-available/umeshraut.com >/dev/null <<'NGINX'
 server {
     listen 80;
-    server_name umeshraut.com;
+    server_name umeshraut.com www.umeshraut.com;
     access_log off;
     error_log /dev/null;
     location ^~ /.well-known/acme-challenge/ {
@@ -206,7 +206,7 @@ sudo nginx -t
 sudo systemctl enable --now nginx
 sudo systemctl reload nginx
 sudo certbot certonly --webroot -w /var/www/umeshraut-acme \
-  --cert-name umeshraut.com -d umeshraut.com
+  --cert-name umeshraut.com -d umeshraut.com -d www.umeshraut.com
 ```
 
 Certbot asks for an email address and agreement to its terms. Proceed only after issuance succeeds. [Certbot's webroot mode](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot) obtains a certificate without rewriting other Nginx sites. If UFW is already active, allow `OpenSSH` and `Nginx Full` before using this website; this guide does not turn on or reset a firewall. Port 80 must remain reachable for HTTP certificate renewal.
@@ -222,7 +222,7 @@ sudo cp -p /etc/nginx/sites-available/umeshraut.com "/etc/nginx/sites-available/
 sudo tee /etc/nginx/sites-available/umeshraut.com >/dev/null <<'NGINX'
 server {
     listen 80;
-    server_name umeshraut.com;
+    server_name umeshraut.com www.umeshraut.com;
     access_log off;
     error_log /dev/null;
     location ^~ /.well-known/acme-challenge/ {
@@ -258,6 +258,16 @@ server {
         proxy_read_timeout 180s;
         proxy_send_timeout 180s;
     }
+}
+server {
+    listen 443 ssl;
+    server_name www.umeshraut.com;
+    ssl_certificate /etc/letsencrypt/live/umeshraut.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/umeshraut.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log off;
+    error_log /dev/null;
+    return 301 https://umeshraut.com$request_uri;
 }
 NGINX
 sudo nginx -t
