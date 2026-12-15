@@ -59,6 +59,7 @@ An existing release directory must be inspected rather than overwritten. Content
 
 ## Verification - 15 December 2026
 
+- Portrait styling now uses a plain white background with no building layer, frame, shadow or dark caption gradient; the original portrait image is unchanged.
 - JavaScript checks and build passed locally and on Ubuntu/Node.js 22.22.1.
 - 39 browser checks passed after correcting old QA assumptions about image count and awaiting the dialog-close event; no website behavior change was needed.
 - Public HTTPS returned 200 without credentials. All 10 assets, desktop/390px layout, mobile menu/dialog, www and legacy-404 redirects passed, with no browser runtime errors.
