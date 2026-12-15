@@ -6,6 +6,8 @@ The entity catalog below is the target logical design. The implemented local sub
 
 Source transfer update (15 December 2026): no schema changes or new migrations. Database files, SQLite sidecars and credential keys are excluded from Git. Existing-server updates must preserve the configured state location and back up the database and key together before migrations. No AWS database migration has been performed.
 
+The requested new EC2 command guide places SQLite state in `/var/lib/umeshraut` outside `/home/ubuntu/umeshraut`; it does not transfer or modify the existing UMEX server's database. The initial migration remains unchanged.
+
 Alembic revision `3a24bc5bafae` creates tenants, users, user_sessions, invitations, broker_accounts, datasets, strategy_versions, research_runs and audit_logs in SQLite. UUID IDs are internal; users also have a unique integer serial rendered as UMEX-000001. Tenant/owner indexes and ordinary foreign keys are present. Each account owns a separate tenant.
 
 Credential ciphertext is stored in broker_accounts. Dataset bars, strategy parameters and reports are JSON; report point totals are decimal strings while chart/indicator values are floating point. Dataset/config hashes preserve experiment provenance. Timestamps are UTC ISO strings or epoch-second candle-open times in this development schema.

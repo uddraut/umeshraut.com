@@ -1,5 +1,7 @@
 # Local startup and future deployment
 
+For the user's **new** `ubuntu@13.232.164.76` instance, `/home/ubuntu/umeshraut` checkout and `umeshraut.com` domain, use [the complete EC2/Nginx/SSL commands](docs/AWS_SETUP.md). These commands are prepared for the user to run; no AWS action has been performed. The existing UMEX server is outside their scope.
+
 Run `start-umex.cmd` from the repository root, or:
 
 ```powershell

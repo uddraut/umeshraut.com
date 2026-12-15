@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-15 - New EC2 command guide
+
+- Added docs/AWS_SETUP.md for the user's new `umeshraut.com` EC2 instance only: guarded checkout, dependencies, test/build commands, persistent state, single-worker systemd, private owner bootstrap, protected Nginx HTTPS, Certbot renewal and backed-up updates.
+- Preserved the existing UMEX server and local runtime behavior. This is a command guide; no remote deployment or Linux service validation was performed. No schema or application-code change.
+
 ## 2026-12-15 - GitHub source transfer preparation
 
 - Initialized the source repository on `main` for `uddraut/umeshraut.com`; preserved local configuration and runtime state.

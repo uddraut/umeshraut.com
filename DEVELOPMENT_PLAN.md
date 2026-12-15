@@ -8,7 +8,7 @@ Next priorities are: validate the real Kite connection with the user's account; 
 
 No phase is accepted solely because files or UI screens exist. Each phase requires tests, actual results, updated status, documented decisions, and remaining gaps. The architecture review is the entry gate for Phase 1 under the supplied master prompt.
 
-Source transfer update (15 December 2026): the requested GitHub repository is `uddraut/umeshraut.com` (`main`). Source-only publication and existing-server pull instructions are prepared. A fresh Windows Python 3.11.9 environment passed 19 backend tests and `pip check`; the frontend typecheck/build also passed. AWS host access and Linux verification remain pending. This transfer does not complete Phase 10 or authorize new paid infrastructure or live activation.
+Source transfer update (15 December 2026): the requested GitHub repository is `uddraut/umeshraut.com` (`main`). Source-only publication, existing-server pull instructions, and the requested new EC2/Nginx/SSL commands in docs/AWS_SETUP.md are prepared. A fresh Windows Python 3.11.9 environment passed 19 backend tests and `pip check`; the frontend typecheck/build also passed. The user supplied the new AWS target and requested commands, while excluding the existing UMEX server. Remote execution and Linux verification remain pending. This transfer does not complete Phase 10 or authorize new paid infrastructure or live activation.
 
 | Phase | Deliverables | Acceptance gate |
 | --- | --- | --- |
