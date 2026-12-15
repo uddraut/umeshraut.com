@@ -1,0 +1,25 @@
+# Change log
+
+## 2026-12-15 - GitHub source transfer preparation
+
+- Initialized the source repository on `main` for `uddraut/umeshraut.com`; preserved local configuration and runtime state.
+- Expanded ignore rules for databases/sidecars, local tools, AWS/SSH configuration and private-key containers.
+- Documented Linux checkout, fast-forward-only AWS updates and loopback access through an SSH tunnel; no cloud deployment or live activation performed.
+- Verified 19 backend tests and `pip check` in a fresh Windows Python 3.11.9 environment; frontend typecheck/build passed. The copied original venv remains unchanged. Linux/AWS verification and the existing Starlette TestClient deprecation remain outstanding.
+
+## 2026-12-15 — 0.1 local research application
+
+- User confirmed a new build; implemented the first analysis workflow on the audited empty workspace.
+- Added FastAPI, SQLAlchemy/Alembic local persistence, private identity/session/invitation flows and API access checks.
+- Added encrypted Kite credential handling and read-only official authentication/historical adapter.
+- Added validated datasets, EMA/RSI strategy plugins, immutable configurations, deterministic point studies and reports.
+- Added responsive React/TypeScript terminal, Lightweight Charts, CSV export and research comparison.
+- Added isolated backend and browser tests. Fixed chart resize instability and mobile overflow found during QA.
+- Kept real orders unavailable; recorded PostgreSQL/MFA/workers/mobile/AWS and advanced quant work as pending.
+
+## 2026-12-15 — Phase 0 review package
+
+- Audited the empty `D:\umex` workspace without changing existing configuration.
+- Defined modular architecture, identity/data/execution ownership boundaries and phase acceptance gates.
+- Added database, security, API, strategy and deployment proposals.
+- Added a local allowlisted architecture-document viewer; no application or trading features enabled.
