@@ -1,0 +1,16 @@
+{
+  "name": "umeshraut-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Umesh Raut market expert website",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs && node --check app.js && node --check scripts/build.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
