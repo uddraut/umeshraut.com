@@ -15,11 +15,11 @@
 /* Personal portrait uses the supplied photo with a transparent background. */
 .about-photo.about-portrait{width:40.5%;margin:0;clip-path:none;border-radius:0;overflow:hidden;background:#fff;border:0;box-shadow:none}
 .about-portrait img{position:absolute;clip-path:none;border-radius:0}
-.about-portrait .portrait-person{z-index:1;top:0;left:0;width:100%;height:calc(100% - 75px);object-fit:cover;object-position:center 5%;filter:none}
+.about-portrait .portrait-person{z-index:1;top:20px;left:12px;width:calc(100% - 24px);height:calc(100% - 95px);object-fit:cover;object-position:center top;filter:none}
 .portrait-caption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:12px 18px;background:#fff;color:#06233e;text-align:center}
 .portrait-caption strong{display:block;font-size:22px;line-height:29px;letter-spacing:.3px}
 .portrait-caption>span{display:block;margin-top:2px;font-size:13px;line-height:20px;color:#526473}
 .portrait-caption i{font-style:normal;margin:0 7px;color:#d8a943}
 @media(max-width:1240px) and (min-width:621px){.about-photo.about-portrait{width:42%;max-width:350px}}
-@media(max-width:620px){.about-photo.about-portrait{width:100%;height:410px;max-width:370px;margin:25px auto 0}.about-portrait .portrait-person{height:calc(100% - 81px);object-position:center 4%}.portrait-caption{padding-bottom:18px}.portrait-caption strong{font-size:24px}.portrait-caption>span{font-size:14px}}
+@media(max-width:620px){.about-photo.about-portrait{width:100%;height:410px;max-width:370px;margin:25px auto 0}.about-portrait .portrait-person{height:calc(100% - 101px)}.portrait-caption{padding-bottom:18px}.portrait-caption strong{font-size:24px}.portrait-caption>span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}

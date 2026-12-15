@@ -61,6 +61,7 @@ An existing release directory must be inspected rather than overwritten. Content
 
 - Desktop header, hero content, feature cards and overview share a centered 1440px maximum width and equal side gutters. Cards allow text wrapping, and navigation switches to its compact layout below 1241px to avoid laptop overflow. Desktop/tablet/mobile previews from 390px to 1920px and the syntax/build checks passed for this change.
 - Portrait styling now uses a plain white background with no building layer, frame, shadow or dark caption gradient; the original portrait image is unchanged.
+- Portrait framing anchors the image at the top, with 20px of headroom and 12px side insets so the hair is not cropped on desktop or mobile.
 - JavaScript checks and build passed locally and on Ubuntu/Node.js 22.22.1.
 - 39 browser checks passed after correcting old QA assumptions about image count and awaiting the dialog-close event; no website behavior change was needed.
 - Public HTTPS returned 200 without credentials. All 10 assets, desktop/390px layout, mobile menu/dialog, www and legacy-404 redirects passed, with no browser runtime errors.
