@@ -98,11 +98,11 @@
           <button class="button button-dark" type="button" data-clear-draft>Clear draft</button>
           <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>`,
-      login: `
+      'member-access': `
         <p class="dialog-eyebrow">Member access</p>
-        <h2 id="dialog-title" tabindex="-1">Welcome to UmeshRaut.com</h2>
-        <p>Member sign-in is not connected in this local preview. You can explore the market insights and educational guides without an account.</p>
-        <button class="button button-gold" type="button" data-action="all-insights">Explore insights <span aria-hidden="true">→</span></button>`
+        <h2 id="dialog-title" tabindex="-1">Your next chapter is coming soon.</h2>
+        <p>Member sign-in, registration and password recovery are not available yet. You can explore the public insights and learning guides now.</p>
+        <button class="button button-gold" type="button" data-action="all-insights">Explore insights <span aria-hidden="true">&rarr;</span></button>`
     };
 
     const walkthrough = [

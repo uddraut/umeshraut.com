@@ -19,7 +19,7 @@ Open http://localhost:3000. The preview binds only to loopback. Set `PORT` to us
 npm run build
 ```
 
-The build validates references and writes 10 public files into ignored `dist/`. Source documentation, preview scripts, hosting configuration, credentials and QA artifacts are not published.
+The build validates references across both pages and stylesheets and writes 12 public files into ignored `dist/`. Source documentation, preview scripts, hosting configuration, credentials and QA artifacts are not published.
 
 ## Current hosting
 
@@ -56,6 +56,14 @@ curl --fail --silent --show-error -o /dev/null https://umeshraut.com/
 ```
 
 An existing release directory must be inspected rather than overwritten. Content-only releases need no Nginx restart. Review Nginx changes separately, back up the active configuration, run `sudo nginx -t`, then reload. Keep earlier website releases for a reviewed rollback.
+
+## Member login page - 16 December 2026
+
+The header Login link opens `/login.html`, a standalone navy-and-gold page based on the supplied reference, using the existing market artwork and shared site navigation. Its styles are isolated in `login.css`; public insight and contact dialogs still use `app.js`.
+
+The user selected page design only for this release. Sign-in fields and provider buttons are disabled and visibly marked as coming soon; registration and recovery show availability information. No credentials are accepted, stored or transmitted, and no account database, schema, OAuth integration or authenticated dashboard was added. Real member access remains a separate next step.
+
+Local browser checks passed for navigation from the homepage, eight screen widths (320–1920px), unavailable sign-in controls, recovery/sign-up help, public insights, mobile menu and return navigation, with no runtime errors. JavaScript checks and the 12-file build passed.
 
 ## Verification - 15 December 2026
 

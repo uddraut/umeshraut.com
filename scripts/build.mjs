@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.resolve(root, 'dist');
-const publicFiles = ['index.html', 'styles.css', 'app.js'];
+const publicFiles = ['index.html', 'styles.css', 'app.js', 'login.html', 'login.css'];
 const assetExtensions = new Set([
   '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg', '.ico',
   '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.pdf',
@@ -24,7 +24,7 @@ await collectAssets();
 const publicPaths = new Set(publicFiles.map(file => `/${file}`));
 
 // Fail before changing the output if a page asset would be missing on AWS.
-for (const file of ['index.html', 'styles.css']) {
+for (const file of publicFiles.filter(file => /\.(html|css)$/.test(file))) {
   const source = await readFile(path.join(root, file), 'utf8');
   const references = file.endsWith('.html')
     ? [...source.matchAll(/(?:src|href)\s*=\s*["'](\/[^"']*)["']/g)].map(match => match[1])

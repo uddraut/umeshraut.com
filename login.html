@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03172a" />
+    <meta name="description" content="Member access to UmeshRaut.com. Explore market analysis, trading strategies and learning resources." />
+    <title>Member Login | UmeshRaut.com</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preload" href="/assets/roboto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/login.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body class="member-page">
+    <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" /></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="1"/><path d="M8 2v6m8-6v6M4 10h16"/></symbol>
+        <symbol id="icon-tag" viewBox="0 0 24 24"><path d="m3 11 9 10 9-9V3h-9Z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 56 56"><path d="M7 35h9v15H7zm17-13h9v28h-9zM41 7h9v43h-9z"/></symbol>
+        <symbol id="icon-layers" viewBox="0 0 56 56"><path d="m5 20 23-13 23 13-23 13ZM5 29l23 13 23-13M5 38l23 13 23-13"/></symbol>
+        <symbol id="icon-code" viewBox="0 0 56 56"><path d="m17 16-12 12 12 12m22-24 12 12-12 12M33 10 23 46"/></symbol>
+        <symbol id="icon-learning" viewBox="0 0 60 56"><path d="m3 22 27-14 27 14-27 14Zm10 6v15q17 14 34 0V28m8-5v18"/><path d="M53 42h4"/></symbol>
+
+        <symbol id="member-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+        <symbol id="member-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></symbol>
+        <symbol id="member-eye" viewBox="0 0 24 24"><path d="m3 3 18 18M10.5 10.5a2 2 0 0 0 3 3M9 5.5A12 12 0 0 1 22 12a15 15 0 0 1-3 4M6 6a16 16 0 0 0-4 6c4 7 10 9 16 6"/></symbol>
+        <symbol id="member-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M12 7V3M2 12v5m20-5v5M8 17h8"/><circle cx="12" cy="2" r="1"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></symbol>
+        <symbol id="member-book" viewBox="0 0 24 24"><path d="M12 4C8 1 5 2 2 3v17c3-1 6-2 10 1 4-3 7-2 10-1V3c-3-1-6-2-10 1Zm0 0v17"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="home">
+      <div class="header-inner">
+        <a class="brand" href="/index.html#home" aria-label="Umesh Raut home">
+          <svg class="brand-mark" viewBox="0 0 76 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#f8fafc" d="M16 31h10v16H16zm17-12h10v23H33zM50 7h10v30H50z"/>
+            <path fill="#ffb400" d="M11 39C-8 70 59 55 73 26c5-10-2-14-9-14 11 4 5 14-7 23C37 50 4 57 11 39Z"/>
+          </svg>
+          <span class="brand-copy"><span class="brand-name">UmeshRaut<span>.com</span></span><span class="brand-tagline">Trade Expert <i></i> Market Expert</span></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/index.html#home">Home</a>
+          <a class="nav-link" href="/index.html#about">About</a>
+          <a class="nav-link" href="/index.html#insights">Market Insights</a>
+          <button class="nav-link" data-action="strategies">Trading Strategies</button>
+          <button class="nav-link" data-action="algo">Algo Trading</button>
+          <button class="nav-link" data-action="contact">Contact</button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="login-button" href="/login.html" aria-current="page"><svg class="icon"><use href="#icon-user"/></svg>Login</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="member-main">
+      <div class="member-layout">
+        <section class="member-story" aria-labelledby="member-title">
+          <p class="member-eyebrow">Member Login</p>
+          <h1 id="member-title">Access Your<span>Trading Workspace</span></h1>
+          <p class="member-tagline"><span>Analyze</span><span>Build</span><span>Backtest</span><span>Learn</span></p>
+          <ul class="member-benefits">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg><div><strong>Market Analysis</strong><p>Market perspectives &amp; thoughtful insights</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg><div><strong>Trading Strategies</strong><p>Build a disciplined, repeatable approach</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#member-bot"/></svg><div><strong>Algo Trading</strong><p>Explore systematic, rules-based trading</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#member-book"/></svg><div><strong>Learning Hub</strong><p>Practical guides for your next step</p></div></li>
+          </ul>
+        </section>
+        <section class="member-card" aria-labelledby="welcome-title" aria-describedby="member-availability">
+          <div class="member-card-heading"><h2 id="welcome-title">Welcome Back</h2><p>Login to your <strong>UmeshRaut.com</strong> account</p></div>
+          <fieldset class="member-fields" disabled aria-label="Member sign-in - coming soon">
+            <label class="member-field" for="member-identity"><span>Email or username</span><span class="member-input"><svg class="icon" aria-hidden="true"><use href="#member-mail"/></svg><input id="member-identity" type="text" autocomplete="off" placeholder="Email or Username" /></span></label>
+            <label class="member-field" for="member-password"><span>Password</span><span class="member-input"><svg class="icon" aria-hidden="true"><use href="#member-lock"/></svg><input id="member-password" type="password" autocomplete="off" placeholder="Password" /><svg class="icon member-password-icon" aria-hidden="true"><use href="#member-eye"/></svg></span></label>
+          </fieldset>
+          <div class="member-options"><label class="member-remember"><input type="checkbox" disabled />Remember Me</label><button class="member-text-button" type="button" data-action="member-access">Forgot Password?</button></div>
+          <button class="member-submit" type="button" disabled aria-describedby="member-availability">Login</button>
+          <p class="member-availability" id="member-availability">Member access is coming soon.<br>Sign-in and registration are not available yet.</p>
+          <div class="member-divider">or continue with</div>
+          <div class="member-providers" aria-label="Additional sign-in options - coming soon">
+            <button class="member-provider" type="button" disabled aria-describedby="member-availability"><span class="provider-mark" aria-hidden="true">G</span>Continue with Google</button>
+            <button class="member-provider" type="button" disabled aria-describedby="member-availability"><span class="provider-mark kite" aria-hidden="true">&#10094;</span>Continue with Kite (Zerodha)</button>
+          </div>
+          <p class="member-signup">Don't have an account?<button class="member-text-button" type="button" data-action="member-access">Sign Up <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></p>
+          <a class="member-back" href="/index.html">&larr; Back to the website</a>
+        </section>
+      </div>
+    </main>
+    <dialog id="site-dialog" aria-labelledby="dialog-title"><button class="dialog-close" data-close-dialog aria-label="Close dialog">&times;</button><div id="dialog-content"></div></dialog>
+  </body>
+</html>
