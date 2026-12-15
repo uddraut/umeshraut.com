@@ -6,6 +6,8 @@ A working local NIFTY strategy research application: FastAPI, React/TypeScript, 
 
 **http://localhost:8000**
 
+The dedicated private research installation is also available at **https://umeshraut.com**, behind a separate site password and app login. See [actual deployment verification and remaining limits](PROJECT_STATUS.md#dedicated-ec2-research-deployment---15-december-2026). Credentials are not included in this repository.
+
 To restart, double-click `start-umex.cmd`, or run from the repository root:
 
 ```powershell
@@ -39,7 +41,7 @@ Kite callback: `http://localhost:8000/api/v1/brokers/kite/callback`. Use the sam
 
 This release studies NIFTY **spot index points**. It does not simulate executable futures/options contracts, lots, margins, taxes or account P&L. Signal/chart timestamps identify candle openings; decisions use completed candles and simulated fills use the next eligible open. Forward outcomes are a separate post-analysis step. The final open position is closed at dataset end.
 
-Live feeds, paper execution, live order placement, full no-code condition trees, Python uploads, optimization, replay, Flutter apps and AWS deployment remain pending. Real orders cannot be enabled by a UI switch or environment setting.
+Live feeds, paper execution, live order placement, full no-code condition trees, Python uploads, optimization, replay, Flutter apps and production cloud architecture remain pending. Real orders cannot be enabled by a UI switch or environment setting.
 
 SQLite, synchronous database sessions, bounded in-process research and local rate limits are development choices. PostgreSQL RLS, composite tenant constraints, durable workers, MFA/password recovery, production secrets and security/load acceptance remain required. Keep this build private and run one API worker. The requested [new-server setup](docs/AWS_SETUP.md) retains loopback binding behind a password-protected HTTPS proxy; it does not make this a production trading platform.
 
@@ -57,7 +59,7 @@ Set-Location ..
 .\.venv\Scripts\python.exe scripts/run.py
 ```
 
-The initial local environment reused installed Python packages through `--system-site-packages`. A fresh isolated Windows Python 3.11.9 installation, all 19 backend tests and `pip check` passed during source-transfer verification. Recreate the environment when moving machines; an existing `.venv` may contain absolute paths to its original Python installation. Frontend dependencies are locked. Python direct requirements are pinned; a complete dependency lock/security audit and Linux installation verification remain pending.
+The initial local environment reused installed Python packages through `--system-site-packages`. Fresh isolated Windows Python 3.11.9 and EC2 Python 3.14.4 installations passed all 19 backend tests and `pip check`; the EC2 frontend build passed with Node.js 22.22.1. Recreate the environment when moving machines; an existing `.venv` may contain absolute paths to its original Python installation. Frontend dependencies are locked. Python direct requirements are pinned; a complete dependency lock/security audit remains pending.
 
 For the dedicated `umeshraut.com` server, follow [the complete new EC2/Nginx/SSL commands](docs/AWS_SETUP.md). For a tunnel-only development checkout, use [the GitHub/AWS checkout instructions](DEPLOYMENT_GUIDE.md#github-and-an-existing-aws-server). The API remains bound to loopback in both cases.
 

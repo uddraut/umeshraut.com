@@ -4,7 +4,7 @@ The user authorized a new build. Release 0.1 implements a bounded local research
 
 ## Local implementation decisions — 15 December 2026
 
-- FastAPI serves the built React portal and `/api/v1` on one loopback origin. There is no hosted Site or public deployment.
+- FastAPI serves the built React portal and `/api/v1` on one loopback origin. The dedicated EC2 deployment adds a password-protected Nginx HTTPS proxy; it is not a hosted Sites application.
 - SQLAlchemy synchronous request-scoped sessions and SQLite support immediate local use while Docker/PostgreSQL are unavailable. This is a documented deviation from the async/PostgreSQL production target; RLS is not claimed.
 - Alembic owns schema creation. Runtime state is under ignored `.local/` and API queries enforce tenant plus owner filters. Each invited user receives a separate tenant.
 - Research runs execute in bounded request threads (two slots, at most 10,000 bars). Dedicated durable workers remain a future migration; incomplete in-flight runs are not recovered after process failure.
@@ -15,7 +15,7 @@ The user authorized a new build. Release 0.1 implements a bounded local research
 ## Decisions
 
 - Source transfer (15 December 2026): publish the local research source to `uddraut/umeshraut.com` on `main`. Existing-server checkout instructions retain SQLite, one loopback API worker and SSH-tunnel access. Git does not transport user state or credential keys. This introduces no production deployment or runtime architecture change.
-- Requested new EC2 instructions: a separate `umeshraut.service` uses `/var/lib/umeshraut` for persistent state and `/home/ubuntu/umeshraut` for code. Nginx terminates HTTPS, gates the research site with Basic Auth, overwrites forwarded client headers, and blocks public owner bootstrap. Owner setup runs through the loopback API inside SSH. Certificate webroot renewal avoids editing unrelated sites. These are documented deployment decisions, not a completed or verified cloud deployment; the existing UMEX server is excluded.
+- Dedicated EC2 deployment (15 December 2026): a separate `umeshraut.service` uses `/var/lib/umeshraut` for persistent state and `/home/ubuntu/umeshraut` for code. Nginx terminates HTTPS, gates the research site with Basic Auth, overwrites forwarded client headers, and blocks public owner bootstrap. Owner setup ran through the loopback API inside SSH. Ubuntu-packaged Certbot uses webroot renewal with a tested Nginx reload hook. Installation, API access and renewal dry run passed; this retains SQLite and one worker and does not satisfy production isolation or recovery gates. The existing UMEX server was excluded.
 
 - One FastAPI modular monolith with independently deployed ingestion, research, and execution workers. Domain packages own their tables and expose explicit services; adapters must not embed strategy rules.
 - PostgreSQL is the source of truth. Evaluate and pin a compatible TimescaleDB extension during the data phase. Redis carries ephemeral cache, rate counters, and worker notifications, never the only durable order record.

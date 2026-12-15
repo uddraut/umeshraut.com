@@ -1,6 +1,6 @@
 # New EC2 setup for umeshraut.com
 
-Prepared 15 December 2026 for **only** `ubuntu@13.232.164.76` (`ec2-13-232-164-76.ap-south-1.compute.amazonaws.com`), project `/home/ubuntu/umeshraut`, region `ap-south-1`. The user identified this as a new Ubuntu 26.04 LTS t3.micro instance. No commands in this guide have been executed on it. Do not run them on the existing UMEX server.
+Installed and verified 15 December 2026 on **only** `ubuntu@13.232.164.76` (`ec2-13-232-164-76.ap-south-1.compute.amazonaws.com`), project `/home/ubuntu/umeshraut`, region `ap-south-1`. Observed Ubuntu 26.04.1 LTS and t3.small (initially described as t3.micro). DNS, build/19 tests, HTTPS/owner login and Certbot renewal dry run passed; see PROJECT_STATUS.md. This server is already configured: use section 6 for updates, not fresh-install sections. Do not run these commands on the existing UMEX server.
 
 This deploys the current research application behind HTTPS and an additional site password. SQLite and one API worker remain development constraints; production isolation, recovery/load testing and live trading are not provided. Use this as a private research deployment. Stop on any failed command; do not continue to publication after failed tests.
 
@@ -42,7 +42,7 @@ If metadata access is disabled, verify this session against the instance in the 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git curl ca-certificates python3 python3-venv python3-dev \
-  build-essential libffi-dev libssl-dev nodejs npm nginx apache2-utils dnsutils snapd
+  build-essential libffi-dev libssl-dev nodejs npm nginx apache2-utils dnsutils certbot
 python3 --version
 node --version
 npm --version
@@ -205,8 +205,7 @@ sudo ln -s /etc/nginx/sites-available/umeshraut.com /etc/nginx/sites-enabled/ume
 sudo nginx -t
 sudo systemctl enable --now nginx
 sudo systemctl reload nginx
-sudo snap install --classic certbot
-sudo /snap/bin/certbot certonly --webroot -w /var/www/umeshraut-acme \
+sudo certbot certonly --webroot -w /var/www/umeshraut-acme \
   --cert-name umeshraut.com -d umeshraut.com
 ```
 
@@ -284,11 +283,12 @@ set -eu
 /usr/bin/systemctl reload nginx
 HOOK
 sudo chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/umeshraut-nginx
-sudo /snap/bin/certbot renew --cert-name umeshraut.com --dry-run
+sudo systemctl enable --now certbot.timer
+sudo certbot renew --cert-name umeshraut.com --dry-run --run-deploy-hooks
 systemctl list-timers --all | grep -i certbot
 ```
 
-Expect port 8000 on **127.0.0.1 only**, HTTPS without a site password returning **401**, authenticated health returning the research-mode JSON, and public setup returning **403**. `curl --user siteowner` prompts without exposing the password. The renewal timer and deploy hook keep Nginx using renewed certificates; [Certbot documents the renewal dry run](https://certbot.eff.org/instructions?ws=nginx&os=snap). A dry run alone does not prove an unattended production renewal or backup restore.
+Expect port 8000 on **127.0.0.1 only**, HTTPS without a site password returning **401**, authenticated health returning the research-mode JSON, and public setup returning **403**. `curl --user siteowner` prompts without exposing the password. The renewal timer and deploy hook keep Nginx using renewed certificates; [Certbot documents renewal and deploy hooks](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates). A dry run alone does not prove an unattended production renewal or backup restore.
 
 Open **https://umeshraut.com**. Enter the site password, then your owner account. Real Kite access remains unverified; if using it, set its callback to `https://umeshraut.com/api/v1/brokers/kite/callback` and retain the research-only boundary. No broker order capability is enabled.
 

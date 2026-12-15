@@ -4,9 +4,9 @@ The entity catalog below is the target logical design. The implemented local sub
 
 ## Implemented local schema
 
-Source transfer update (15 December 2026): no schema changes or new migrations. Database files, SQLite sidecars and credential keys are excluded from Git. Existing-server updates must preserve the configured state location and back up the database and key together before migrations. No AWS database migration has been performed.
+Source transfer update (15 December 2026): no schema changes or new migrations. Database files, SQLite sidecars and credential keys are excluded from Git. Existing-server updates must preserve the configured state location and back up the database and key together before migrations. The dedicated EC2 SQLite database was initialized at existing Alembic head `3a24bc5bafae`.
 
-The requested new EC2 command guide places SQLite state in `/var/lib/umeshraut` outside `/home/ubuntu/umeshraut`; it does not transfer or modify the existing UMEX server's database. The initial migration remains unchanged.
+The dedicated EC2 installation places SQLite state in `/var/lib/umeshraut` outside `/home/ubuntu/umeshraut`; it did not transfer or modify the existing UMEX server's database. The initial migration remains unchanged. The real owner was created through the loopback setup API, with no test accounts or synthetic datasets added to this database. Backend verification used temporary databases.
 
 Alembic revision `3a24bc5bafae` creates tenants, users, user_sessions, invitations, broker_accounts, datasets, strategy_versions, research_runs and audit_logs in SQLite. UUID IDs are internal; users also have a unique integer serial rendered as UMEX-000001. Tenant/owner indexes and ordinary foreign keys are present. Each account owns a separate tenant.
 

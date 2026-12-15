@@ -1,6 +1,6 @@
 # Local startup and future deployment
 
-For the user's **new** `ubuntu@13.232.164.76` instance, `/home/ubuntu/umeshraut` checkout and `umeshraut.com` domain, use [the complete EC2/Nginx/SSL commands](docs/AWS_SETUP.md). These commands are prepared for the user to run; no AWS action has been performed. The existing UMEX server is outside their scope.
+For the user's dedicated `ubuntu@13.232.164.76` instance, `/home/ubuntu/umeshraut` checkout and `umeshraut.com` domain, use [the EC2/Nginx/SSL guide](docs/AWS_SETUP.md). This private research installation is running and verified as recorded in PROJECT_STATUS.md. Use the update section for future pulls; do not rerun fresh setup. The existing UMEX server is outside this scope.
 
 Run `start-umex.cmd` from the repository root, or:
 
@@ -31,7 +31,7 @@ The architecture viewer remains independently available through `python scripts/
 Source repository: https://github.com/uddraut/umeshraut.com, branch `main`.
 Runtime databases, credential keys, `.env` files, local tools and build outputs are excluded from Git. A clone contains source only: install dependencies and build the portal on the destination. Keep the database and its encryption key together when transferring existing state; never commit either.
 
-These commands are for a development checkout on an **existing** Linux server with Git, Python 3.11 (including venv support), and a compatible Node.js/npm installation. Linux installation and the AWS host have not been verified. No AWS resources, public web service, DNS, TLS or security-group rules are created by this procedure.
+These commands are for a separate tunnel-only development checkout on an **existing** Linux server with Git, Python 3.11 (including venv support), and a compatible Node.js/npm installation. They are not the update procedure for the dedicated HTTPS deployment above. No AWS resources, public web service, DNS, TLS or security-group rules are created by this procedure.
 
 ### First checkout
 
@@ -92,4 +92,4 @@ Proceed only when every step succeeds. Compare the displayed commit with GitHub.
 
 Separate staging/production and research/execution workers; private PostgreSQL/Redis; HTTPS; approved static egress where applicable; Secrets Manager/KMS; protected S3 archives; CloudWatch; least-privilege IAM; backups/restore drills.
 
-Before provisioning, complete production isolation/identity, dependency checks, durable queues, capacity/recovery targets and deployment artifacts. Explicit approval is required for paid provisioning. Staging uses synthetic data/mock brokers; production/live activation needs its separate approvals and owner consent. No cloud infrastructure is deployed.
+Before production provisioning, complete isolation/identity, dependency checks, durable queues, capacity/recovery targets and deployment artifacts. Explicit approval is required for paid provisioning. Staging uses synthetic data/mock brokers; production/live activation needs its separate approvals and owner consent. The current dedicated EC2 is a private research installation, not this production architecture.

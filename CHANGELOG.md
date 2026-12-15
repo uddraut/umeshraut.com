@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-15 - Dedicated EC2 research deployment
+
+- Published source to GitHub and installed it on the user's separate Ubuntu 26.04.1/t3.small EC2. Preserved the existing UMEX server.
+- Built frontend and passed all 19 temporary-database backend tests plus dependency consistency checks on Python 3.14.4/Node 22.22.1.
+- Initialized the unchanged SQLite migration and real owner account; added one-worker systemd, private state, Nginx site password, Let's Encrypt HTTPS and tested renewal timer/hook.
+- Verified user-updated DNS, external TLS/API login, secure cookies, protected bootstrap and logout. No test accounts or synthetic datasets added to deployment state; no schema or application-code change.
+- Recorded remaining production, mailbox, www, backup/recovery and real broker verification gaps. Guide now uses the Ubuntu Certbot package actually installed.
+
 ## 2026-12-15 - New EC2 command guide
 
 - Added docs/AWS_SETUP.md for the user's new `umeshraut.com` EC2 instance only: guarded checkout, dependencies, test/build commands, persistent state, single-worker systemd, private owner bootstrap, protected Nginx HTTPS, Certbot renewal and backed-up updates.
