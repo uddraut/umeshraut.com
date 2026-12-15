@@ -1,1 +1,0 @@
-"""UMEX local research application."""
